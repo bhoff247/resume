@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+:root {
+    --green: #173b35;
+    --green-light: #eaf0e9;
+    --ink: #243631;
+    --muted: #68776f;
+    --orange: #d97650;
+    --paper: #faf9f5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 'DM Sans', sans-serif; }
+a { color: inherit; }
+.page-width { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+.site-header { min-height: 68px; padding: 14px max(20px, calc((100% - 1040px) / 2)); display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--green); color: white; }
+.site-name { color: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; }
+.site-header nav { display: flex; gap: 24px; }
+.site-header nav a, .site-footer a:last-child { color: inherit; font-size: .82rem; text-decoration: none; }
+.site-header nav a:hover, .site-footer a:hover { color: #f0b394; }
+.hero { min-height: 470px; padding-block: 64px; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 50px; }
+.eyebrow { margin: 0 0 12px; color: var(--orange); font-size: .85rem; font-weight: 700; letter-spacing: .14em; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 18px; font-size: clamp(3.5rem, 8vw, 6rem); line-height: .98; letter-spacing: -.07em; }
+h1 em, h2 em { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+.hero-copy>p:not(.eyebrow) { max-width: 380px; margin-bottom: 24px; color: var(--muted); }
+.hero-image { width: 100%; height: 335px; object-fit: cover; border-radius: 5px; }
+.button-link { display: inline-block; padding: 11px 16px; border-radius: 4px; background: var(--green); color: white; font-size: .82rem; font-weight: 600; text-decoration: none; }
+.button-link:hover { background: #28594e; }
+.section { padding-block: 72px; }
+.section-light { background: var(--green-light); }
+.two-column { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.05em; }
+.two-column>div:first-child>p:last-child, .section-heading>p:last-child { max-width: 560px; color: var(--muted); }
+.guide-card { padding: 22px 28px; border: 1px solid #d7e0d5; border-radius: 5px; background: var(--paper); }
+.guide-card ol { margin: 0; padding-left: 22px; }
+.guide-card ol>li { margin-block: 10px; font-weight: 600; }
+.guide-card ul { padding-left: 19px; color: var(--muted); font-size: .9rem; font-weight: 400; }
+.section-heading { margin-bottom: 24px; }
+.section-heading p:last-child { margin-bottom: 0; }
+.video-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; background: #dce4dc; }
+.video-frame iframe, .tableau-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tableau-frame { min-height: 580px; overflow: visible; border: 1px solid #d7e0d5; border-radius: 5px; background: white; }
+.tableauPlaceholder { width: 100%; min-height: 580px; }
+.tableauPlaceholder iframe { max-width: 100%; }
+.small-note { margin: 12px 0 0; color: var(--muted); font-size: .78rem; }
+.small-note a { color: var(--green); }
+.closing { min-height: 190px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.closing h2 { margin: 0; }
+.site-footer { min-height: 70px; padding: 16px max(20px, calc((100% - 1040px) / 2)); display: flex; justify-content: space-between; align-items: center; gap: 20px; background: #102d29; color: white; }
+@media (max-width: 650px) {
+    .site-header { align-items: flex-start; flex-direction: column; }
+    .site-header nav { width: 100%; justify-content: space-between; gap: 10px; }
+    .site-header nav a { font-size: .72rem; }
+    .hero { min-height: 0; grid-template-columns: 1fr; gap: 28px; padding-block: 48px; }
+    .hero-image { height: 260px; }
+    .section { padding-block: 52px; }
+    .two-column { grid-template-columns: 1fr; gap: 24px; }
+    .tableau-frame, .tableauPlaceholder { min-height: 500px; }
+    .closing { min-height: 0; padding-block: 45px; align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
